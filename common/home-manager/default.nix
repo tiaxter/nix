@@ -2,7 +2,7 @@
 let
     cfg = config.modules.homeManager;
 
-    # Extra PATH entries, shared by zsh/fish (home.sessionPath) and nushell
+    # Extra PATH entries, shared by zsh (home.sessionPath) and nushell
     extraPaths = [
       # Rex CLI (shipped inside the rex-app cask)
       "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
@@ -83,7 +83,6 @@ in {
         ];
 
         # Set imported modules args
-        modules.direnv.whitelistPrefix = "${cfg.host.home}";
         modules.git = cfg.git;
 
         # Extra PATH entries
@@ -95,9 +94,6 @@ in {
 
           # Enable zsh
           zsh.enable = true;
-
-          # Enable fish shell
-          fish.enable = true;
 
           # Nushell (default login shell; the binary comes from Homebrew)
           nushell = {

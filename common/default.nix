@@ -1,4 +1,4 @@
-{ self, config, system, ... }: {
+{ config, pkgs, ... }: {
   imports = [
     ./pre-execution-script.nix
     ./homebrew.nix
@@ -9,7 +9,7 @@
   # Necessary for using flakes on this system.
   nix.settings = {
     experimental-features = "nix-command flakes";
-    trusted-users = [ "root" "tiaxter" ];
+    trusted-users = [ "root" config.system.primaryUser ];
     # extra-substituters = [
     #   "https://exo.cachix.org"
     #   "https://cache.nixos-cuda.org"
@@ -24,8 +24,19 @@
   programs.zsh.enable = true;  # default shell on catalina
   # programs.fish.enable = true;
 
-  # Primary user for user-scoped system options.
-  system.primaryUser = "tiaxter";
+  # Remove old generations and deduplicate the store
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+
+  # Packages installed in the system profile
+  environment.systemPackages = with pkgs; [
+    vim
+    neovim
+    (callPackage ./pkgs/hidapitester.nix { })
+  ];
 
   # Match the actual nixbld group GID on this system.
   ids.gids.nixbld = 350;
@@ -36,11 +47,4 @@
 
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
-
-  # mdbook-linkcheck was removed from nixpkgs; alias it to the replacement.
-  nixpkgs.overlays = [
-    (final: prev: {
-      mdbook-linkcheck = prev.mdbook-linkcheck2;
-    })
-  ];
 }

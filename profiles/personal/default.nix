@@ -4,13 +4,6 @@
     ../../common
   ];
 
-  # List packages installed in system profile. To search by name, run:
-  # $ nix-env -qaP | grep wget
-  environment.systemPackages = with pkgs; [ 
-    vim
-    neovim
-  ];
-
   # Install app from homebrew
   homebrew = {
     casks = [
@@ -60,10 +53,6 @@
       "llama.cpp" # LLM inference in C/C++ (llama-cli, llama-server)
     ];
     taps = [
-      {
-        name = "lab421/tap";
-        trusted = true;
-      }
       {
         name = "nolight132/tap";
         trusted = true;

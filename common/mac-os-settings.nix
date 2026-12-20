@@ -15,7 +15,19 @@
 
       # Set pinned apps on the dock
       persistent-apps = [ ];
+
+      # Group windows by app in Mission Control
+      expose-group-apps = true;
     };
+
+    # Disable dictation on double 'ctrl' press
+    hitoolbox.AppleFnUsageType = "Do Nothing";
+
+    # Show battery percentage in top menu bar
+    controlcenter.BatteryShowPercentage = true;
+
+    # Disable the three-finger vertical swipe (Mission Control / App Exposé); four fingers still work
+    trackpad.TrackpadThreeFingerVertSwipeGesture = 0;
 
     NSGlobalDomain = {
       # Remove Mac keyboard input delay
@@ -51,6 +63,7 @@
 
     screencapture = {
       type = "png"; # Set screenshot image type to png
+      target = "clipboard"; # Save screenshots to the clipboard
     };
 
     screensaver = {
@@ -58,39 +71,26 @@
       askForPasswordDelay = 0; # The number of seconds to delay before the password will be required to unlock or stop the screen saver
     };
 
-    CustomSystemPreferences = {
-      # Workaround for Aerospace and Mission Control
-      "com.apple.dock" = {
-        "expose-group-apps" = true;
-      };
-
-      # Disable cmd-space for native spotlight
-      "com.apple.symbolichotkeys" = {
-        AppleSymbolicHotKeys = {
-          "64" = {
-            enabled = false;
-          };
-        };
-      };
-    };
-
-    CustomUserPreferences = {
-      # Disable dictation on double 'ctrl' press
-      "com.apple.HIToolbox" = {
-        AppleFnUsageType = 0;
-      };
-
-      # Show battery percentage in top menu bar
-      "com.apple.controlcenter" = {
-        BatteryShowPercentage = true;
-      };
-
-      # Set screenshot location to 'clipboard'
-      "com.apple.screencapture" = {
-        target = "clipboard";
-      };
-    };
   };
+
+  # Disable system shortcuts in the user's symbolic hotkeys. Only the listed entries change
+  # (-dict-add): writing the whole AppleSymbolicHotKeys dict would reset every other shortcut.
+  #   30: cmd+shift+4 (save a screenshot of a selected area)
+  #   64: cmd+space (Spotlight)
+  system.activationScripts.postActivation.text = lib.mkAfter (
+    let
+      user = lib.escapeShellArg config.system.primaryUser;
+      asUser = cmd: ''launchctl asuser "$(id -u -- ${user})" sudo --user=${user} -- ${cmd}'';
+      disable = id: params:
+        asUser "defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add ${id} ${lib.escapeShellArg
+          "{ enabled = 0; value = { parameters = (${params}); type = standard; }; }"}";
+    in ''
+      echo >&2 "disabling system shortcuts..."
+      ${disable "30" "52, 21, 1179648"}
+      ${disable "64" "32, 49, 1048576"}
+      ${asUser "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u"}
+    ''
+  );
 
   # Enable sudo authentication with Touch ID.
   security.pam.services.sudo_local.touchIdAuth = true;

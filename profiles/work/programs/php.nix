@@ -4,7 +4,7 @@ let
   # Set PHP versions to install
   phpVersions = [ "8.1" "8.3" ];
   # Generate shell aliases
-  aliases = builtins.listToAttrs (map((version: rec {
+  aliases = builtins.listToAttrs (map((version: {
       name = ("php" + builtins.replaceStrings [ "." ] [ "" ] version);
       value = "/opt/homebrew/opt/php@" + version + "/bin/php";
     })
@@ -16,7 +16,6 @@ in {
   # Set shells aliases
   home-manager.users."${username}".programs = {
     zsh.shellAliases = aliases;
-    fish.shellAliases = aliases;
     nushell.shellAliases = aliases;
   };
 }
