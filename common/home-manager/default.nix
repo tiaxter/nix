@@ -93,6 +93,12 @@ in {
 
         # Ghostty configuration
         xdg.configFile.ghostty.source = ./ghostty;
+
+        # StableBar configuration (files are linked one by one so the app can still write caches and new packages)
+        xdg.configFile.stablebar = {
+          source = ./stablebar;
+          recursive = true;
+        };
       };
     };
   };

@@ -1,0 +1,8 @@
+{
+  "description" : "Based on Classic.",
+  "entry" : "config.json",
+  "id" : "custom-theme",
+  "kind" : "theme",
+  "name" : "Custom theme",
+  "version" : "1.0.0"
+}

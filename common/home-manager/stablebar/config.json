@@ -1,0 +1,186 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.20.0/stablebar.schema.json",
+  "theme": {
+    "id": "custom-theme",
+    "version": "1.0.0"
+  },
+  "bar": {
+    "offset": 0,
+    "belowMenuBar": false,
+    "hideMenuBar": false,
+    "keepWindowsClear": true,
+    "keepNotificationsClear": true
+  },
+  "widgets": [
+    {
+      "id": "widget-dde67325",
+      "position": "left",
+      "type": "appleMenu",
+      "display": "all"
+    },
+    {
+      "id": "widget-7cf67c61",
+      "position": "left",
+      "type": "appMenu",
+      "display": "all",
+      "expandOnHover": true
+    },
+    {
+      "id": "workspaces",
+      "position": "left",
+      "type": "workspaces",
+      "workspace": {
+        "badges": "dot",
+        "magnification": null,
+        "focusedWindowStyle": {},
+        "windows": true,
+        "appStyle": {
+          "fontSize": 14
+        }
+      }
+    },
+    {
+      "id": "widget-441c6f22",
+      "position": "right",
+      "type": "inputSource"
+    },
+    {
+      "id": "sound",
+      "type": "audio",
+      "position": "right",
+      "details": true
+    },
+    {
+      "details": true,
+      "id": "widget-6681073a",
+      "position": "right",
+      "type": "battery",
+      "display": "all",
+      "layout": {
+        "children": [
+          {
+            "type": "battery"
+          },
+          {
+            "field": "text",
+            "type": "field"
+          }
+        ],
+        "type": "row"
+      }
+    },
+    {
+      "details": true,
+      "format": "EEE d MMM  HH:mm:ss",
+      "id": "widget-d31265bc",
+      "position": "center",
+      "type": "clock",
+      "display": "unnotched"
+    },
+    {
+      "id": "widget-cced3710",
+      "position": "right",
+      "type": "menuBarItems",
+      "shown": [
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.wifi"
+        }
+      ],
+      "hidden": [
+        "symbol",
+        {
+          "app": "com.stonerl.Thaw",
+          "item": "Thaw"
+        }
+      ],
+      "openOnHover": false
+    },
+    {
+      "id": "widget-f136fa61",
+      "position": "right",
+      "type": "menuBarItems",
+      "display": "all",
+      "shown": [
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.bluetooth"
+        }
+      ],
+      "hidden": [
+        "symbol"
+      ],
+      "openOnHover": true
+    },
+    {
+      "id": "widget-e887c17a",
+      "position": "right",
+      "type": "quickToggles"
+    },
+    {
+      "id": "widget-0143e926",
+      "position": "right",
+      "type": "menuBarItems",
+      "display": "all"
+    },
+    {
+      "details": true,
+      "format": "EEE d MMM  HH:mm:ss",
+      "id": "widget-35f2f469",
+      "position": "right",
+      "type": "clock",
+      "display": "notched"
+    }
+  ],
+  "workspaceSource": "omniwm",
+  "packages": [
+    {
+      "enabled": true,
+      "id": "now-playing",
+      "settings": {
+        "barLook": "Player",
+        "barWidth": 160
+      },
+      "version": "2.0.0"
+    }
+  ],
+  "widgetOrder": [
+    "widget-dde67325",
+    "widget-7cf67c61",
+    "workspaces",
+    "now-playing",
+    "widget-441c6f22",
+    "sound",
+    "widget-6681073a",
+    "widget-cced3710",
+    "widget-f136fa61",
+    "widget-0143e926",
+    "widget-e887c17a",
+    "widget-35f2f469",
+    "widget-d31265bc"
+  ],
+  "widgetOverrides": {
+    "now-playing": {
+      "enabled": true,
+      "position": "right",
+      "display": "all"
+    }
+  },
+  "profiles": [
+    {
+      "configuration": {
+        "widgetOverrides": {
+          "workspaces": {
+            "style": {
+              "appIcons": "color"
+            }
+          }
+        }
+      },
+      "name": "Custom theme edits",
+      "when": {
+        "theme": "custom-theme"
+      }
+    }
+  ]
+}

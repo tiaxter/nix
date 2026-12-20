@@ -1,0 +1,91 @@
+{
+  "bar" : {
+    "glass" : {
+      "enabled" : true
+    }
+  },
+  "defaults" : {
+    "accent" : "@token.accent",
+    "background" : "@token.surface",
+    "borderColor" : {
+      "dark" : "#ffffff1f",
+      "light" : "#ffffffb3"
+    },
+    "foreground" : "@token.text",
+    "hoverBackground" : "@token.surfaceRaised",
+    "shadowColor" : {
+      "dark" : "#00000040",
+      "light" : "#00000014"
+    }
+  },
+  "roles" : {
+    "button" : {
+
+    },
+    "heading" : {
+
+    },
+    "key" : {
+
+    },
+    "meter" : {
+
+    },
+    "primary" : {
+
+    },
+    "secondary" : {
+
+    },
+    "separator" : {
+
+    },
+    "time" : {
+
+    },
+    "value" : {
+
+    }
+  },
+  "tokens" : {
+    "accent" : {
+      "dark" : "#0a84ff",
+      "light" : "#007aff"
+    },
+    "critical" : {
+      "dark" : "#ff6961",
+      "light" : "#d70015"
+    },
+    "hairline" : {
+      "dark" : "#ffffff1f",
+      "light" : "#1d1d1f1f"
+    },
+    "surface" : {
+      "dark" : "#242629ee",
+      "light" : "#f8f8faed"
+    },
+    "surfaceRaised" : {
+      "dark" : "#36383c",
+      "light" : "#ffffff"
+    },
+    "text" : {
+      "dark" : "#f5f5f7",
+      "light" : "#1d1d1f"
+    },
+    "textMuted" : {
+      "dark" : "#a1a1a6",
+      "light" : "#6e6e73"
+    },
+    "track" : {
+      "dark" : "#f5f5f726",
+      "light" : "#1d1d1f26"
+    },
+    "warning" : {
+      "dark" : "#ffb340",
+      "light" : "#c93400"
+    }
+  },
+  "widgets" : [
+
+  ]
+}

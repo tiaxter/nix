@@ -1,0 +1,45 @@
+{
+  "id": "ai-usage",
+  "name": "AI usage",
+  "version": "1.5.1",
+  "description": "Shows your Claude Code, Codex and Antigravity limits in one widget, with reset countdowns and weekly pace, using the sign-ins those tools already keep and renewing Antigravity's sign-in with its CLI (agy) when installed.",
+  "author": "Seb-GRAF",
+  "repository": "https://github.com/Seb-GRAF/stablebar-packages",
+  "entry": "config.json",
+  "screenshot": "preview.png",
+  "hosts": ["api.anthropic.com", "chatgpt.com", "aicode.googleapis.com", "oauth2.googleapis.com"],
+  "settings": {
+    "claude": {
+      "type": "string", "title": "Claude", "default": "Session and week", "choices": ["Session and week", "Session", "Week", "Off"],
+      "description": "The limits the bar shows. The popup shows them all; Off hides Claude."
+    },
+    "claudeAccounts": {
+      "type": "string", "title": "More Claude accounts", "default": "",
+      "description": "Claude Code folders signed in to other accounts, separated by commas, such as Work=~/.claude-work. A name is optional and shows on the bar. Write each folder as CLAUDE_CONFIG_DIR has it; ~/.claude is Claude Code's default sign-in."
+    },
+    "codex": {
+      "type": "string", "title": "Codex", "default": "Session and week", "choices": ["Session and week", "Session", "Week", "Off"],
+      "description": "The limits the bar shows. The popup shows them all; Off hides Codex."
+    },
+    "antigravity": {
+      "type": "string", "title": "Antigravity", "default": "Session and week", "choices": ["Session and week", "Session", "Week", "Off"],
+      "description": "The limits the bar shows, of the models chosen below. The popup shows them all; Off hides Antigravity."
+    },
+    "antigravityModels": {
+      "type": "string", "title": "Antigravity models", "default": "Gemini", "choices": ["Gemini", "Claude and GPT"],
+      "description": "Antigravity's models share limits in groups. The bar shows this group's limits; the popup shows every group."
+    },
+    "layout": {
+      "type": "string", "title": "Layout", "default": "Stacked", "choices": ["Stacked", "One line"],
+      "description": "Stacked puts the week under the session. One line labels them 5h and W."
+    },
+    "meters": { "type": "string", "title": "Meters", "default": "Show", "choices": ["Show", "Hide"] },
+    "percentages": { "type": "string", "title": "Percentages", "default": "Show", "choices": ["Show", "Hide"] },
+    "percentagesShow": { "type": "string", "title": "Percentages show", "default": "What's left", "choices": ["What's left", "What's used"] },
+    "resetTimes": { "type": "string", "title": "Time until reset", "default": "Hide", "choices": ["Show", "Hide"] },
+    "updates": {
+      "type": "string", "title": "Refresh", "default": "Every 5 minutes",
+      "choices": ["Every 2 minutes", "Every 5 minutes", "Every 15 minutes", "Every 30 minutes"]
+    }
+  }
+}
