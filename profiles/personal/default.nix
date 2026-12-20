@@ -19,13 +19,11 @@
       "mediainfo" # Display video and audio files details
       "zed" # Zed code editor written in Rust
       "mkvtoolnix-app"
-      "autodesk-fusion" # Autodesk Fusion
       "orcaslicer" # Orcaslicer
       "audacity"
       "handy"
       "upscayl"
       "anki"
-      "cassette"
       "vorssaint"
       "forel"
       "arduino-ide"
@@ -35,7 +33,6 @@
       "vlc" # VLC media player
       "nolight132/tap/sonora"
       "ardia" # Chromium-based browser with vertical tabs
-      "stablyai/orca/orca" # Orca
       "ladybird" # Ladybird browser
       "lm-studio" # Run local LLMs
     ];
@@ -64,19 +61,11 @@
     ];
     taps = [
       {
-        name = "CassetteLab/cassette";
-        trusted = true;
-      }
-      {
         name = "lab421/tap";
         trusted = true;
       }
       {
         name = "nolight132/tap";
-        trusted = true;
-      }
-      {
-        name = "stablyai/orca";
         trusted = true;
       }
     ];
@@ -85,7 +74,6 @@
   # Add WebStorm icon to the dock
   system.defaults.dock.persistent-apps = [
     "/Applications/WebStorm.app"
-    "/Applications/Otty.app"
   ];
 
   # Auto-hide the native macOS menu bar: StableBar takes its place at the top of the screen

@@ -23,7 +23,6 @@
       "whatsapp" # Native Whatsapp Client
       "claude-code"
       "claude"
-      "otty" # Otty (terminal)
       "omniwm" # Window Tiling Manager inspired by Niri
       "winc" # Winc (code editor)
       "rex-app" # Rex (terminal multiplexer with persistent sessions)

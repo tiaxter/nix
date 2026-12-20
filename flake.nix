@@ -43,7 +43,13 @@
       users.users."${username}" = {
         name = "${username}";
         home = "${homeDirectory}";
+        # Needed for nix-darwin to manage the login shell of this existing user
+        uid = 501;
+        # Nushell as login shell (installed by Homebrew)
+        shell = "/opt/homebrew/bin/nu";
       };
+      users.knownUsers = [ "${username}" ];
+      environment.shells = [ "/opt/homebrew/bin/nu" ];
 
       # Set Git commit hash for darwin-version.
       system.configurationRevision = self.rev or self.dirtyRev or null;

@@ -1,6 +1,27 @@
 { config, pkgs, lib, ...}:
 let
     cfg = config.modules.homeManager;
+
+    # Extra PATH entries, shared by zsh/fish (home.sessionPath) and nushell
+    extraPaths = [
+      # Rex CLI (shipped inside the rex-app cask)
+      "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+    ];
+
+    # PATH for nushell, which does not load the nix-darwin/Homebrew environment set up for zsh
+    nushellPaths = extraPaths ++ [
+      "/opt/homebrew/bin"
+      "/opt/homebrew/sbin"
+      "${cfg.host.home}/.nix-profile/bin"
+      "/etc/profiles/per-user/${cfg.host.username}/bin"
+      "/run/current-system/sw/bin"
+      "/nix/var/nix/profiles/default/bin"
+      "/usr/local/bin"
+      "/usr/bin"
+      "/bin"
+      "/usr/sbin"
+      "/sbin"
+    ];
 in {
   # Params
   options.modules.homeManager = {
@@ -66,10 +87,7 @@ in {
         modules.git = cfg.git;
 
         # Extra PATH entries
-        home.sessionPath = [
-          # Rex CLI (shipped inside the rex-app cask)
-          "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
-        ];
+        home.sessionPath = extraPaths;
 
         programs = {
           # Let Home Manager install and manage itself.
@@ -80,6 +98,17 @@ in {
 
           # Enable fish shell
           fish.enable = true;
+
+          # Nushell (default login shell; the binary comes from Homebrew)
+          nushell = {
+            enable = true;
+            package = null;
+            # Skip the welcome message
+            settings.show_banner = false;
+            extraEnv = ''
+              $env.PATH = ($env.PATH | split row (char esep) | prepend ${builtins.toJSON nushellPaths} | uniq)
+            '';
+          };
 
           eza = {
             enable = true;

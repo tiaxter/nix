@@ -4,6 +4,6 @@
     enable = true;
     enableFishIntegration = true;
     enableZshIntegration = true;
-options = [ "--cmd cd" ]; # use "cd" alias
+    options = [ "--cmd cd" ]; # use "cd" alias
   };
 }
