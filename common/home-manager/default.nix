@@ -51,6 +51,12 @@ in {
         modules.direnv.whitelistPrefix = "${cfg.host.home}";
         modules.git = cfg.git;
 
+        # Extra PATH entries
+        home.sessionPath = [
+          # Rex CLI (shipped inside the rex-app cask)
+          "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+        ];
+
         programs = {
           # Let Home Manager install and manage itself.
           home-manager.enable = true;
@@ -77,7 +83,7 @@ in {
         };
 
         # Aerospace configuration
-        xdg.configFile.aerospace.source = ./aerospace;
+        # xdg.configFile.aerospace.source = ./aerospace;
 
         # Helix configuration
         xdg.configFile.helix.source = ./helix;

@@ -14,11 +14,7 @@
       wvous-tr-corner = 1;
 
       # Set pinned apps on the dock
-      persistent-apps = [
-        "/System/Applications/Launchpad.app"
-        "/Applications/Helium.app"
-        "/Applications/Ghostty.app"
-      ];
+      persistent-apps = [ ];
     };
 
     NSGlobalDomain = {

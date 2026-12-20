@@ -9,22 +9,27 @@
     };
 
     taps = [
-      "nikitabobko/tap"
+      {
+        name = "BarutSRB/tap";
+        force_auto_update = true;
+        trusted = true;
+      }
     ];
     casks = [
-      "ghostty" # Ghostty (terminal)
-      "aerospace" # Aerospace (tiling window manager)
       "raycast" # Raycast (spotlight replacement)
-      "arc" # Arc browser
+      "google-chrome" # Google Chrome browser
       "iina" # IINA media player
       "lunar" # Lunar (adaptive brightness for external displays)
       "yaak" # Yaak (a lightweight Postman alternative)
       "font-departure-mono" # Pixel font
-      "logi-options+" # Manager for Logitech products
       "karabiner-elements" # Keyboard customiser
       "whatsapp" # Native Whatsapp Client
       "claude-code"
       "claude"
+      "otty" # Otty (terminal)
+      "omniwm" # Window Tiling Manager inspired by Niri
+      "winc" # Winc (code editor)
+      "rex-app" # Rex (terminal multiplexer with persistent sessions)
     ];
     brews = [
       "zoxide" # Zoxide (cd replacement)
