@@ -87,4 +87,13 @@
     "/Applications/WebStorm.app"
     "/Applications/Otty.app"
   ];
+
+  # Auto-hide the native macOS menu bar: StableBar takes its place at the top of the screen
+  system.defaults.NSGlobalDomain._HIHideMenuBar = true;
+
+  # StableBar auto-hides on the MacBook's built-in screen (always visible on external monitors)
+  modules.homeManager.stablebar.revealOnHover = "builtIn";
+
+  # Smaller top gap for OmniWM windows (the default 30 leaves room for an always-visible bar)
+  modules.homeManager.omniwm.outerGapTop = 0;
 }

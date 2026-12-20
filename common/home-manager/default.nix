@@ -30,6 +30,18 @@ in {
         default = "";
       };
     };
+
+    stablebar.revealOnHover = lib.mkOption {
+      description = "StableBar bar.revealOnHover: displays where the bar hides until the pointer reaches the top edge ([] = always visible)";
+      type = lib.types.anything;
+      default = [ ];
+    };
+
+    omniwm.outerGapTop = lib.mkOption {
+      description = "OmniWM top outer gap, in points";
+      type = lib.types.int;
+      default = 30;
+    };
   };
 
   config = {
@@ -37,6 +49,8 @@ in {
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
+      # Rename existing files that would be replaced by managed ones to <name>.backup instead of failing
+      backupFileExtension = "backup";
       users."${cfg.host.username}" = {
         home.stateVersion = "23.05";
 
@@ -94,9 +108,36 @@ in {
         # Ghostty configuration
         xdg.configFile.ghostty.source = ./ghostty;
 
-        # StableBar configuration (files are linked one by one so the app can still write caches and new packages)
-        xdg.configFile.stablebar = {
-          source = ./stablebar;
+        # StableBar configuration: config.json is a read-only link, with per-profile overrides
+        xdg.configFile."stablebar/config.json".text = builtins.toJSON (
+          lib.recursiveUpdate (lib.importJSON ./stablebar/config.json) {
+            bar.revealOnHover = cfg.stablebar.revealOnHover;
+          }
+        );
+
+        # StableBar refuses package files that are links outside its folder, so packages are copied as real files
+        home.activation.stablebarPackages = {
+          after = [ "linkGeneration" ];
+          before = [ ];
+          data = ''
+            run mkdir -p "$HOME/.config/stablebar/packages"
+            run ${pkgs.coreutils}/bin/cp -R --remove-destination ${./stablebar/packages}/. "$HOME/.config/stablebar/packages/"
+            run chmod -R u+w "$HOME/.config/stablebar/packages"
+          '';
+        };
+
+        # OmniWM configuration (read-only links; OmniWM keeps writing its generated files and shell/default beside them)
+        xdg.configFile."omniwm/settings.luau".text =
+          let
+            original = builtins.readFile ./omniwm/settings.luau;
+            # The only "top = 30," in the file is gaps.outer.top
+            topGap = "            top = 30,";
+          in
+          assert lib.assertMsg (lib.hasInfix topGap original) "omniwm/settings.luau: gaps.outer.top = 30 not found";
+          builtins.replaceStrings [ topGap ] [ "            top = ${toString cfg.omniwm.outerGapTop}," ] original;
+        xdg.configFile."omniwm/settings.toml".source = ./omniwm/settings.toml;
+        xdg.configFile."omniwm/shell" = {
+          source = ./omniwm/shell;
           recursive = true;
         };
       };

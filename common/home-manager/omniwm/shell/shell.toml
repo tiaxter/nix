@@ -1,0 +1,36 @@
+
+[profiles]
+
+[profiles.default]
+center = []
+leading = ["apple-menu", "app-menu", "omniwm", "workspaces", "scratchpads"]
+theme = "catppuccin"
+trailing = ["input-source", "media", "notifications", "bluetooth", "volume", "wifi", "battery-details", "control-center", "system-stats", "clock", "privacy"]
+
+[profiles.default.widgets]
+
+[profiles.default.widgets.battery-details]
+percent = "beside"
+
+[profiles.default.widgets.clock]
+icon = false
+
+[profiles.default.widgets.notifications]
+native = true
+
+[profiles.default.widgets.scratchpads]
+shownWindows = 1.0
+
+[profiles.default.workspaceBar]
+backgroundOpacity = 0.0
+fullWidthNotchMode = "rightOfNotch"
+notificationBadges = "off"
+reserveLayoutSpace = true
+showAccentHighlights = false
+showItemBackgrounds = false
+solidBlackBackground = false
+transparentBackground = false
+
+[weather]
+refresh = 15.0
+units = "celsius"
