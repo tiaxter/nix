@@ -30,6 +30,7 @@
       "omniwm" # Window Tiling Manager inspired by Niri
       "winc" # Winc (code editor)
       "rex-app" # Rex (terminal multiplexer with persistent sessions)
+      "stablebar" # StableBar (configurable menu bar)
     ];
     brews = [
       "zoxide" # Zoxide (cd replacement)
