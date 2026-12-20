@@ -2,6 +2,26 @@
 local settings: OmniWMSettings = {
     appRules = {
         {
+            assignToWorkspace = "3",
+            bundleId = "com.superlogical.rex",
+            id = "CC344D6D-6C76-420B-BECF-7F8F18935ED5",
+        },
+        {
+            assignToWorkspace = "2",
+            bundleId = "com.ardia.browser",
+            id = "0664DD53-3448-4A40-851D-2A5A55AD9D7A",
+        },
+        {
+            assignToWorkspace = "4",
+            bundleId = "dev.nolight.sonora",
+            id = "E901FF27-9547-43DA-8CB1-053BCACCF02A",
+        },
+        {
+            assignToWorkspace = "4",
+            bundleId = "com.edde746.plezy",
+            id = "4F1EA2F0-3191-4DD5-9F80-CD0D347B33D8",
+        },
+        {
             bundleId = "com.openai.codex",
             id = "6A31F08A-4051-4354-B439-42F4C71894A3",
             minHeight = 600,
@@ -12,12 +32,6 @@ local settings: OmniWMSettings = {
             id = "4BA546DA-2875-4BEF-B13F-1539E833B1A0",
             minHeight = 550,
             minWidth = 950,
-        },
-        {
-            bundleId = "com.google.Chrome",
-            id = "486CEFA6-69AA-4A3C-AF27-BCD38F4F138B",
-            minHeight = 375,
-            minWidth = 500,
         },
         {
             bundleId = "dev.zed.Zed",
@@ -41,12 +55,6 @@ local settings: OmniWMSettings = {
             bundleId = "org.mozilla.firefox",
             id = "005C00D3-F665-47F8-BDAE-D80790E9E46B",
             minHeight = 120,
-            minWidth = 500,
-        },
-        {
-            bundleId = "company.thebrowser.dia",
-            id = "C21156B1-0224-4998-97E3-8F4FA65B9F3B",
-            minHeight = 420,
             minWidth = 500,
         },
         {

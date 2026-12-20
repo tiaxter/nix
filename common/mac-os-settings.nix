@@ -89,23 +89,6 @@
       "com.apple.screencapture" = {
         target = "clipboard";
       };
-
-      # Set Arc browser different icon
-      "company.thebrowser.Browser" = {
-        currentAppIconName = "colorful";
-      };
-
-      # Set Warp theme
-      "dev.warp.Warp-Stable" = {
-        Theme = builtins.toJSON {
-          Custom = {
-            name = "Catppuccin Frappe";
-            path = "${config.modules.homeManager.host.home}/.warp/themes/catppuccin_frappe.yml";
-          };
-        };
-        FontName = builtins.toJSON "Departure Mono";
-        FontSize = builtins.toJSON "13.0";
-      };
     };
   };
 

@@ -17,12 +17,9 @@
     ];
     casks = [
       "raycast" # Raycast (spotlight replacement)
-      "google-chrome" # Google Chrome browser
       "iina" # IINA media player
-      "lunar" # Lunar (adaptive brightness for external displays)
       "yaak" # Yaak (a lightweight Postman alternative)
       "font-departure-mono" # Pixel font
-      "karabiner-elements" # Keyboard customiser
       "whatsapp" # Native Whatsapp Client
       "claude-code"
       "claude"

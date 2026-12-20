@@ -88,25 +88,11 @@ in {
           };
         };
 
-        # Karabiner configuration
-        xdg.configFile.karabiner = {
-          enable = true;
-          source = ./karabiner/karabiner.json;
-          target = "/.config/karabiner/karabiner.json";
-          recursive = true;
-        };
-
-        # Aerospace configuration
-        # xdg.configFile.aerospace.source = ./aerospace;
-
         # Helix configuration
         xdg.configFile.helix.source = ./helix;
 
         # IdeaVIM configuration
         home.file.".ideavimrc".source = ./ideavim/.ideavimrc;
-
-        # Ghostty configuration
-        xdg.configFile.ghostty.source = ./ghostty;
 
         # StableBar configuration: config.json is a read-only link, with per-profile overrides
         xdg.configFile."stablebar/config.json".text = builtins.toJSON (
