@@ -28,6 +28,7 @@
       "ardia" # Chromium-based browser with vertical tabs
       "ladybird" # Ladybird browser
       "lm-studio" # Run local LLMs
+      "magnitude" # AI inference engine
     ];
     brews = [
       "zig" # Zig programming language
@@ -51,6 +52,7 @@
       "chafa" # Image viewer for the terminal
       "ncdu" # Disk usage analyzer
       "llama.cpp" # LLM inference in C/C++ (llama-cli, llama-server)
+      "scrcpy" # Mirror and control Android devices (uses adb from android-platform-tools)
     ];
     taps = [
       {

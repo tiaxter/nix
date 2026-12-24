@@ -25,6 +25,7 @@
     brews = [
       "helix" # Helix (neovim replacement)
       "nushell" # Nushell (data based shell)
+      "ouch" # Ouch (painless compression/decompression)
     ];
   };
 }
